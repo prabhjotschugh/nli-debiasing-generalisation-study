@@ -1,0 +1,444 @@
+2026-05-04 05:37:02,825 [INFO] nli: === START electra_snli_hyp_only ===
+2026-05-04 05:37:02,825 [INFO] nli: method=Hypothesis-Only | hp=epochs=3;bs=256;lr=2e-05 | gpu=NVIDIA GH200 120GB | prec=bf16 | world_size=1
+2026-05-04 05:41:22,337 [INFO] nli: [train] done in 238.7s (2302 ex/s)
+2026-05-04 05:41:23,506 [INFO] nli: [hans] loaded 30000 examples from /scratch/10778/prabhjotschugh/huggingface_cache/hans_local/heuristics_evaluation_set.txt
+2026-05-04 05:41:31,434 [INFO] nli: === DONE electra_snli_hyp_only ===
+  In-domain (snli_test): 68.58% [67.65, 69.49] 95% CI
+  HANS overall:           51.10% [50.53, 51.66] 95% CI
+  HANS lex/sub/con:       49.60% / 54.12% / 49.57%
+  Entail bias on HANS:    14.6%
+  Train: 239s | Eval: 8s
+2026-05-04 05:41:31,576 [INFO] nli: === START electra_snli_baseline ===
+2026-05-04 05:41:31,576 [INFO] nli: method=Baseline (P+H) | hp=epochs=3;bs=256;lr=2e-05 | gpu=NVIDIA GH200 120GB | prec=bf16 | world_size=1
+2026-05-04 05:46:30,640 [INFO] nli: [train] done in 263.2s (2088 ex/s)
+2026-05-04 05:46:31,926 [INFO] nli: [hans] loaded 30000 examples from /scratch/10778/prabhjotschugh/huggingface_cache/hans_local/heuristics_evaluation_set.txt
+2026-05-04 05:46:39,594 [INFO] nli: === DONE electra_snli_baseline ===
+  In-domain (snli_test): 87.41% [86.74, 88.05] 95% CI
+  HANS overall:           49.84% [49.28, 50.41] 95% CI
+  HANS lex/sub/con:       49.64% / 50.00% / 49.89%
+  Entail bias on HANS:    99.6%
+  Train: 263s | Eval: 8s
+2026-05-04 05:46:39,735 [INFO] nli: === START electra_snli_label_smooth ===
+2026-05-04 05:46:39,735 [INFO] nli: method=Label Smoothing (eps=0.15) | hp=epochs=3;bs=256;lr=2e-05;ls=0.15 | gpu=NVIDIA GH200 120GB | prec=bf16 | world_size=1
+2026-05-04 05:50:58,265 [INFO] nli: [train] done in 257.5s (2133 ex/s)
+2026-05-04 05:50:59,412 [INFO] nli: [hans] loaded 30000 examples from /scratch/10778/prabhjotschugh/huggingface_cache/hans_local/heuristics_evaluation_set.txt
+2026-05-04 05:51:05,477 [INFO] nli: === DONE electra_snli_label_smooth ===
+  In-domain (snli_test): 87.43% [86.76, 88.07] 95% CI
+  HANS overall:           49.83% [49.27, 50.40] 95% CI
+  HANS lex/sub/con:       49.61% / 50.00% / 49.89%
+  Entail bias on HANS:    99.6%
+  Train: 258s | Eval: 6s
+2026-05-04 05:51:05,621 [INFO] nli: === START electra_snli_ensemble ===
+2026-05-04 05:51:05,621 [INFO] nli: method=Ensemble Debiasing (alpha=0.5) | hp=epochs=3;bs=128;lr=2e-05;alpha=0.5 | gpu=NVIDIA GH200 120GB | prec=bf16 | world_size=1
+2026-05-04 05:51:59,457 [INFO] nli: [bias] loaded from /scratch/10778/prabhjotschugh/emnlp/outputs/electra_snli_hyp_only/final
+2026-05-04 06:02:33,149 [INFO] nli: [train] done in 633.7s (867 ex/s)
+2026-05-04 06:02:34,319 [INFO] nli: [hans] loaded 30000 examples from /scratch/10778/prabhjotschugh/huggingface_cache/hans_local/heuristics_evaluation_set.txt
+2026-05-04 06:02:40,329 [INFO] nli: === DONE electra_snli_ensemble ===
+  In-domain (snli_test): 86.97% [86.29, 87.62] 95% CI
+  HANS overall:           50.11% [49.54, 50.68] 95% CI
+  HANS lex/sub/con:       50.27% / 50.10% / 49.96%
+  Entail bias on HANS:    98.4%
+  Train: 634s | Eval: 6s
+2026-05-04 06:02:40,472 [INFO] nli: === START electra_snli_poe ===
+2026-05-04 06:02:40,472 [INFO] nli: method=Product-of-Experts (alpha=0.5) | hp=epochs=3;bs=128;lr=2e-05;alpha=0.5 | gpu=NVIDIA GH200 120GB | prec=bf16 | world_size=1
+2026-05-04 06:02:41,572 [INFO] nli: [bias] loaded from /scratch/10778/prabhjotschugh/emnlp/outputs/electra_snli_hyp_only/final
+2026-05-04 06:13:10,025 [INFO] nli: [train] done in 628.4s (874 ex/s)
+2026-05-04 06:13:11,151 [INFO] nli: [hans] loaded 30000 examples from /scratch/10778/prabhjotschugh/huggingface_cache/hans_local/heuristics_evaluation_set.txt
+2026-05-04 06:13:17,027 [INFO] nli: === DONE electra_snli_poe ===
+  In-domain (snli_test): 87.13% [86.46, 87.78] 95% CI
+  HANS overall:           49.66% [49.09, 50.23] 95% CI
+  HANS lex/sub/con:       50.05% / 50.46% / 48.47%
+  Entail bias on HANS:    98.1%
+  Train: 628s | Eval: 6s
+2026-05-04 06:13:17,175 [INFO] nli: === START electra_snli_dfl_g3_e1 ===
+2026-05-04 06:13:17,175 [INFO] nli: method=DFL gamma=3.0 e=1 | hp=epochs=1;bs=128;lr=2e-05;gamma=3.0 | gpu=NVIDIA GH200 120GB | prec=bf16 | world_size=1
+2026-05-04 06:13:18,151 [INFO] nli: [bias] loaded from /scratch/10778/prabhjotschugh/emnlp/outputs/electra_snli_hyp_only/final
+2026-05-04 06:16:43,541 [INFO] nli: [train] done in 205.4s (2675 ex/s)
+2026-05-04 06:16:44,818 [INFO] nli: [hans] loaded 30000 examples from /scratch/10778/prabhjotschugh/huggingface_cache/hans_local/heuristics_evaluation_set.txt
+2026-05-04 06:16:50,778 [INFO] nli: === DONE electra_snli_dfl_g3_e1 ===
+  In-domain (snli_test): 61.17% [60.20, 62.13] 95% CI
+  HANS overall:           50.11% [49.54, 50.68] 95% CI
+  HANS lex/sub/con:       50.58% / 49.38% / 50.37%
+  Entail bias on HANS:    98.0%
+  Train: 205s | Eval: 6s
+2026-05-04 06:16:50,924 [INFO] nli: === START electra_snli_dfl_g2_e2 ===
+2026-05-04 06:16:50,924 [INFO] nli: method=DFL gamma=2.0 e=2 | hp=epochs=2;bs=128;lr=2e-05;gamma=2.0 | gpu=NVIDIA GH200 120GB | prec=bf16 | world_size=1
+2026-05-04 06:16:51,968 [INFO] nli: [bias] loaded from /scratch/10778/prabhjotschugh/emnlp/outputs/electra_snli_hyp_only/final
+2026-05-04 06:23:48,453 [INFO] nli: [train] done in 416.5s (1319 ex/s)
+2026-05-04 06:23:49,596 [INFO] nli: [hans] loaded 30000 examples from /scratch/10778/prabhjotschugh/huggingface_cache/hans_local/heuristics_evaluation_set.txt
+2026-05-04 06:23:55,512 [INFO] nli: === DONE electra_snli_dfl_g2_e2 ===
+  In-domain (snli_test): 72.29% [71.40, 73.17] 95% CI
+  HANS overall:           49.98% [49.42, 50.55] 95% CI
+  HANS lex/sub/con:       50.03% / 50.14% / 49.78%
+  Entail bias on HANS:    98.6%
+  Train: 416s | Eval: 6s
+2026-05-04 06:23:55,660 [INFO] nli: === START electra_snli_anli_aug ===
+2026-05-04 06:23:55,660 [INFO] nli: method=Adversarial Training (80%-20% ANLI) | hp=epochs=3;bs=256;lr=2e-05;anli_ratio=0.2 | gpu=NVIDIA GH200 120GB | prec=bf16 | world_size=1
+2026-05-04 06:23:57,582 [INFO] nli: [anli_aug] base=549367 + anli=137342 => 686709
+2026-05-04 06:31:52,325 [INFO] nli: [train] done in 411.5s (1669 ex/s)
+2026-05-04 06:31:53,509 [INFO] nli: [hans] loaded 30000 examples from /scratch/10778/prabhjotschugh/huggingface_cache/hans_local/heuristics_evaluation_set.txt
+2026-05-04 06:31:59,373 [INFO] nli: === DONE electra_snli_anli_aug ===
+  In-domain (snli_test): 87.51% [86.84, 88.15] 95% CI
+  HANS overall:           49.99% [49.43, 50.56] 95% CI
+  HANS lex/sub/con:       49.85% / 50.00% / 50.13%
+  Entail bias on HANS:    99.3%
+  Train: 412s | Eval: 6s
+2026-05-04 06:31:59,533 [INFO] nli: === START electra_snli_contrastive_aug ===
+2026-05-04 06:31:59,533 [INFO] nli: method=Contrastive Augmentation (150k, 5e) | hp=epochs=5;bs=256;lr=2e-05;aug_n=150000 | gpu=NVIDIA GH200 120GB | prec=bf16 | world_size=1
+2026-05-04 06:34:17,671 [INFO] nli: [contrastive] generated 150000/150000; by strategy: {'negation': 77373, 'antonym': 57164, 'quantifier': 1275, 'number': 14188}
+2026-05-04 06:34:17,739 [ERROR] nli: [FAIL] electra_snli_contrastive_aug
+Traceback (most recent call last):
+  File "/scratch/10778/prabhjotschugh/emnlp/nli_common.py", line 1109, in run_experiment
+    train_ds = build_train_dataset(spec, base_train, seed=spec.seed)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/scratch/10778/prabhjotschugh/emnlp/nli_common.py", line 1022, in build_train_dataset
+    merged = concatenate_datasets([base_train, contrastive]).shuffle(seed=seed)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/scratch/10778/prabhjotschugh/conda_envs/unsloth_env/lib/python3.11/site-packages/datasets/combine.py", line 230, in concatenate_datasets
+    return _concatenate_map_style_datasets(dsets, info=info, split=split, axis=axis)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/scratch/10778/prabhjotschugh/conda_envs/unsloth_env/lib/python3.11/site-packages/datasets/arrow_dataset.py", line 6994, in _concatenate_map_style_datasets
+    _check_if_features_can_be_aligned([dset.features for dset in dsets])
+  File "/scratch/10778/prabhjotschugh/conda_envs/unsloth_env/lib/python3.11/site-packages/datasets/features/features.py", line 2428, in _check_if_features_can_be_aligned
+    raise ValueError(
+ValueError: The features can't be aligned because the key label of features {'premise': Value('string'), 'hypothesis': Value('string'), 'label': Value('int64')} has unexpected type - Value('int64') (expected either ClassLabel(names=['entailment', 'neutral', 'contradiction']) or Value("null").
+2026-05-04 06:34:17,884 [INFO] nli: === START electra_snli_aggressive_aug ===
+2026-05-04 06:34:17,884 [INFO] nli: method=Aggressive Augmentation (30%) | hp=epochs=3;bs=256;lr=2e-05;aug_n=164810 | gpu=NVIDIA GH200 120GB | prec=bf16 | world_size=1
+2026-05-04 06:36:43,511 [INFO] nli: [contrastive] generated 160233/164810; by strategy: {'negation': 82664, 'antonym': 61078, 'quantifier': 1353, 'number': 15138}
+2026-05-04 06:36:43,554 [ERROR] nli: [FAIL] electra_snli_aggressive_aug
+Traceback (most recent call last):
+  File "/scratch/10778/prabhjotschugh/emnlp/nli_common.py", line 1109, in run_experiment
+    train_ds = build_train_dataset(spec, base_train, seed=spec.seed)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/scratch/10778/prabhjotschugh/emnlp/nli_common.py", line 1022, in build_train_dataset
+    merged = concatenate_datasets([base_train, contrastive]).shuffle(seed=seed)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/scratch/10778/prabhjotschugh/conda_envs/unsloth_env/lib/python3.11/site-packages/datasets/combine.py", line 230, in concatenate_datasets
+    return _concatenate_map_style_datasets(dsets, info=info, split=split, axis=axis)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/scratch/10778/prabhjotschugh/conda_envs/unsloth_env/lib/python3.11/site-packages/datasets/arrow_dataset.py", line 6994, in _concatenate_map_style_datasets
+    _check_if_features_can_be_aligned([dset.features for dset in dsets])
+  File "/scratch/10778/prabhjotschugh/conda_envs/unsloth_env/lib/python3.11/site-packages/datasets/features/features.py", line 2428, in _check_if_features_can_be_aligned
+    raise ValueError(
+ValueError: The features can't be aligned because the key label of features {'premise': Value('string'), 'hypothesis': Value('string'), 'label': Value('int64')} has unexpected type - Value('int64') (expected either ClassLabel(names=['entailment', 'neutral', 'contradiction']) or Value("null").
+2026-05-04 06:36:43,800 [INFO] nli: === START electra_mnli_hyp_only ===
+2026-05-04 06:36:43,800 [INFO] nli: method=Hypothesis-Only | hp=epochs=3;bs=256;lr=2e-05 | gpu=NVIDIA GH200 120GB | prec=bf16 | world_size=1
+2026-05-04 06:39:53,993 [INFO] nli: [train] done in 172.7s (2274 ex/s)
+2026-05-04 06:39:55,298 [INFO] nli: [hans] loaded 30000 examples from /scratch/10778/prabhjotschugh/huggingface_cache/hans_local/heuristics_evaluation_set.txt
+2026-05-04 06:40:00,780 [INFO] nli: === DONE electra_mnli_hyp_only ===
+  In-domain (mnli_val_matched): 57.44% [56.46, 58.42] 95% CI
+  HANS overall:           51.54% [50.97, 52.11] 95% CI
+  HANS lex/sub/con:       49.93% / 55.01% / 49.68%
+  Entail bias on HANS:    70.8%
+  Train: 173s | Eval: 5s
+2026-05-04 06:40:00,928 [INFO] nli: === START electra_mnli_baseline ===
+2026-05-04 06:40:00,928 [INFO] nli: method=Baseline (P+H) | hp=epochs=3;bs=256;lr=2e-05 | gpu=NVIDIA GH200 120GB | prec=bf16 | world_size=1
+2026-05-04 06:44:26,802 [INFO] nli: [train] done in 229.7s (1710 ex/s)
+2026-05-04 06:44:27,927 [INFO] nli: [hans] loaded 30000 examples from /scratch/10778/prabhjotschugh/huggingface_cache/hans_local/heuristics_evaluation_set.txt
+2026-05-04 06:44:36,104 [INFO] nli: === DONE electra_mnli_baseline ===
+  In-domain (mnli_val_matched): 79.37% [78.56, 80.16] 95% CI
+  HANS overall:           51.87% [51.30, 52.44] 95% CI
+  HANS lex/sub/con:       50.45% / 50.75% / 54.41%
+  Entail bias on HANS:    94.8%
+  Train: 230s | Eval: 8s
+2026-05-04 06:44:36,304 [INFO] nli: === START electra_mnli_label_smooth ===
+2026-05-04 06:44:36,304 [INFO] nli: method=Label Smoothing (eps=0.15) | hp=epochs=3;bs=256;lr=2e-05;ls=0.15 | gpu=NVIDIA GH200 120GB | prec=bf16 | world_size=1
+2026-05-04 06:48:27,209 [INFO] nli: [train] done in 229.8s (1709 ex/s)
+2026-05-04 06:48:28,470 [INFO] nli: [hans] loaded 30000 examples from /scratch/10778/prabhjotschugh/huggingface_cache/hans_local/heuristics_evaluation_set.txt
+2026-05-04 06:48:34,843 [INFO] nli: === DONE electra_mnli_label_smooth ===
+  In-domain (mnli_val_matched): 79.40% [78.59, 80.19] 95% CI
+  HANS overall:           51.88% [51.31, 52.45] 95% CI
+  HANS lex/sub/con:       50.38% / 50.76% / 54.50%
+  Entail bias on HANS:    94.8%
+  Train: 230s | Eval: 6s
+2026-05-04 06:48:34,992 [INFO] nli: === START electra_mnli_ensemble ===
+2026-05-04 06:48:34,992 [INFO] nli: method=Ensemble Debiasing (alpha=0.5) | hp=epochs=3;bs=128;lr=2e-05;alpha=0.5 | gpu=NVIDIA GH200 120GB | prec=bf16 | world_size=1
+2026-05-04 06:49:26,891 [INFO] nli: [bias] loaded from /scratch/10778/prabhjotschugh/emnlp/outputs/electra_mnli_hyp_only/final
+2026-05-04 06:57:09,561 [INFO] nli: [train] done in 462.6s (849 ex/s)
+2026-05-04 06:57:10,720 [INFO] nli: [hans] loaded 30000 examples from /scratch/10778/prabhjotschugh/huggingface_cache/hans_local/heuristics_evaluation_set.txt
+2026-05-04 06:57:17,092 [INFO] nli: === DONE electra_mnli_ensemble ===
+  In-domain (mnli_val_matched): 79.67% [78.87, 80.46] 95% CI
+  HANS overall:           51.51% [50.95, 52.08] 95% CI
+  HANS lex/sub/con:       49.31% / 50.96% / 54.27%
+  Entail bias on HANS:    96.5%
+  Train: 463s | Eval: 6s
+2026-05-04 06:57:17,244 [INFO] nli: === START electra_mnli_poe ===
+2026-05-04 06:57:17,244 [INFO] nli: method=Product-of-Experts (alpha=0.5) | hp=epochs=3;bs=128;lr=2e-05;alpha=0.5 | gpu=NVIDIA GH200 120GB | prec=bf16 | world_size=1
+2026-05-04 06:57:18,292 [INFO] nli: [bias] loaded from /scratch/10778/prabhjotschugh/emnlp/outputs/electra_mnli_hyp_only/final
+2026-05-04 07:04:59,085 [INFO] nli: [train] done in 460.8s (852 ex/s)
+2026-05-04 07:05:00,232 [INFO] nli: [hans] loaded 30000 examples from /scratch/10778/prabhjotschugh/huggingface_cache/hans_local/heuristics_evaluation_set.txt
+2026-05-04 07:05:06,626 [INFO] nli: === DONE electra_mnli_poe ===
+  In-domain (mnli_val_matched): 79.16% [78.35, 79.96] 95% CI
+  HANS overall:           52.25% [51.69, 52.82] 95% CI
+  HANS lex/sub/con:       48.95% / 51.88% / 55.93%
+  Entail bias on HANS:    93.8%
+  Train: 461s | Eval: 6s
+2026-05-04 07:05:06,782 [INFO] nli: === START electra_mnli_dfl_g3_e1 ===
+2026-05-04 07:05:06,782 [INFO] nli: method=DFL gamma=3.0 e=1 | hp=epochs=1;bs=128;lr=2e-05;gamma=3.0 | gpu=NVIDIA GH200 120GB | prec=bf16 | world_size=1
+2026-05-04 07:05:07,780 [INFO] nli: [bias] loaded from /scratch/10778/prabhjotschugh/emnlp/outputs/electra_mnli_hyp_only/final
+2026-05-04 07:07:42,719 [INFO] nli: [train] done in 154.9s (2535 ex/s)
+2026-05-04 07:07:43,835 [INFO] nli: [hans] loaded 30000 examples from /scratch/10778/prabhjotschugh/huggingface_cache/hans_local/heuristics_evaluation_set.txt
+2026-05-04 07:07:50,255 [INFO] nli: === DONE electra_mnli_dfl_g3_e1 ===
+  In-domain (mnli_val_matched): 60.75% [59.78, 61.72] 95% CI
+  HANS overall:           51.58% [51.01, 52.15] 95% CI
+  HANS lex/sub/con:       51.14% / 54.50% / 49.10%
+  Entail bias on HANS:    84.5%
+  Train: 155s | Eval: 6s
+2026-05-04 07:07:50,408 [INFO] nli: === START electra_mnli_dfl_g2_e2 ===
+2026-05-04 07:07:50,408 [INFO] nli: method=DFL gamma=2.0 e=2 | hp=epochs=2;bs=128;lr=2e-05;gamma=2.0 | gpu=NVIDIA GH200 120GB | prec=bf16 | world_size=1
+2026-05-04 07:07:51,416 [INFO] nli: [bias] loaded from /scratch/10778/prabhjotschugh/emnlp/outputs/electra_mnli_hyp_only/final
+2026-05-04 07:13:00,200 [INFO] nli: [train] done in 308.8s (1272 ex/s)
+2026-05-04 07:13:01,488 [INFO] nli: [hans] loaded 30000 examples from /scratch/10778/prabhjotschugh/huggingface_cache/hans_local/heuristics_evaluation_set.txt
+2026-05-04 07:13:07,871 [INFO] nli: === DONE electra_mnli_dfl_g2_e2 ===
+  In-domain (mnli_val_matched): 70.04% [69.12, 70.93] 95% CI
+  HANS overall:           51.43% [50.86, 51.99] 95% CI
+  HANS lex/sub/con:       49.86% / 51.72% / 52.70%
+  Entail bias on HANS:    92.4%
+  Train: 309s | Eval: 6s
+2026-05-04 07:13:08,026 [INFO] nli: === START electra_mnli_anli_aug ===
+2026-05-04 07:13:08,026 [INFO] nli: method=Adversarial Training (80%-20% ANLI) | hp=epochs=3;bs=256;lr=2e-05;anli_ratio=0.2 | gpu=NVIDIA GH200 120GB | prec=bf16 | world_size=1
+2026-05-04 07:13:09,496 [INFO] nli: [anli_aug] base=392702 + anli=98176 => 490878
+2026-05-04 07:19:31,594 [INFO] nli: [train] done in 328.8s (1493 ex/s)
+2026-05-04 07:19:32,696 [INFO] nli: [hans] loaded 30000 examples from /scratch/10778/prabhjotschugh/huggingface_cache/hans_local/heuristics_evaluation_set.txt
+2026-05-04 07:19:39,273 [INFO] nli: === DONE electra_mnli_anli_aug ===
+  In-domain (mnli_val_matched): 79.43% [78.62, 80.22] 95% CI
+  HANS overall:           52.11% [51.54, 52.67] 95% CI
+  HANS lex/sub/con:       49.88% / 52.11% / 54.33%
+  Entail bias on HANS:    95.2%
+  Train: 329s | Eval: 6s
+2026-05-04 07:19:39,427 [INFO] nli: === START electra_mnli_contrastive_aug ===
+2026-05-04 07:19:39,428 [INFO] nli: method=Contrastive Augmentation (150k, 5e) | hp=epochs=5;bs=256;lr=2e-05;aug_n=150000 | gpu=NVIDIA GH200 120GB | prec=bf16 | world_size=1
+2026-05-04 07:21:07,655 [INFO] nli: [contrastive] generated 94417/150000; by strategy: {'negation': 72894, 'antonym': 14119, 'quantifier': 1515, 'number': 5889}
+2026-05-04 07:21:07,695 [ERROR] nli: [FAIL] electra_mnli_contrastive_aug
+Traceback (most recent call last):
+  File "/scratch/10778/prabhjotschugh/emnlp/nli_common.py", line 1109, in run_experiment
+    train_ds = build_train_dataset(spec, base_train, seed=spec.seed)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/scratch/10778/prabhjotschugh/emnlp/nli_common.py", line 1022, in build_train_dataset
+    merged = concatenate_datasets([base_train, contrastive]).shuffle(seed=seed)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/scratch/10778/prabhjotschugh/conda_envs/unsloth_env/lib/python3.11/site-packages/datasets/combine.py", line 230, in concatenate_datasets
+    return _concatenate_map_style_datasets(dsets, info=info, split=split, axis=axis)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/scratch/10778/prabhjotschugh/conda_envs/unsloth_env/lib/python3.11/site-packages/datasets/arrow_dataset.py", line 6994, in _concatenate_map_style_datasets
+    _check_if_features_can_be_aligned([dset.features for dset in dsets])
+  File "/scratch/10778/prabhjotschugh/conda_envs/unsloth_env/lib/python3.11/site-packages/datasets/features/features.py", line 2428, in _check_if_features_can_be_aligned
+    raise ValueError(
+ValueError: The features can't be aligned because the key label of features {'premise': Value('string'), 'hypothesis': Value('string'), 'label': Value('int64')} has unexpected type - Value('int64') (expected either ClassLabel(names=['entailment', 'neutral', 'contradiction']) or Value("null").
+2026-05-04 07:21:07,850 [INFO] nli: === START electra_mnli_aggressive_aug ===
+2026-05-04 07:21:07,850 [INFO] nli: method=Aggressive Augmentation (30%) | hp=epochs=3;bs=256;lr=2e-05;aug_n=117811 | gpu=NVIDIA GH200 120GB | prec=bf16 | world_size=1
+2026-05-04 07:22:37,780 [INFO] nli: [contrastive] generated 94417/117811; by strategy: {'negation': 72894, 'antonym': 14119, 'quantifier': 1515, 'number': 5889}
+2026-05-04 07:22:37,818 [ERROR] nli: [FAIL] electra_mnli_aggressive_aug
+Traceback (most recent call last):
+  File "/scratch/10778/prabhjotschugh/emnlp/nli_common.py", line 1109, in run_experiment
+    train_ds = build_train_dataset(spec, base_train, seed=spec.seed)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/scratch/10778/prabhjotschugh/emnlp/nli_common.py", line 1022, in build_train_dataset
+    merged = concatenate_datasets([base_train, contrastive]).shuffle(seed=seed)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/scratch/10778/prabhjotschugh/conda_envs/unsloth_env/lib/python3.11/site-packages/datasets/combine.py", line 230, in concatenate_datasets
+    return _concatenate_map_style_datasets(dsets, info=info, split=split, axis=axis)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/scratch/10778/prabhjotschugh/conda_envs/unsloth_env/lib/python3.11/site-packages/datasets/arrow_dataset.py", line 6994, in _concatenate_map_style_datasets
+    _check_if_features_can_be_aligned([dset.features for dset in dsets])
+  File "/scratch/10778/prabhjotschugh/conda_envs/unsloth_env/lib/python3.11/site-packages/datasets/features/features.py", line 2428, in _check_if_features_can_be_aligned
+    raise ValueError(
+ValueError: The features can't be aligned because the key label of features {'premise': Value('string'), 'hypothesis': Value('string'), 'label': Value('int64')} has unexpected type - Value('int64') (expected either ClassLabel(names=['entailment', 'neutral', 'contradiction']) or Value("null").
+2026-05-04 10:37:10,120 [INFO] nli: [skip] electra_snli_hyp_only already completed.
+2026-05-04 10:37:10,120 [INFO] nli: [skip] electra_snli_baseline already completed.
+2026-05-04 10:37:10,120 [INFO] nli: [skip] electra_snli_label_smooth already completed.
+2026-05-04 10:37:10,120 [INFO] nli: [skip] electra_snli_ensemble already completed.
+2026-05-04 10:37:10,120 [INFO] nli: [skip] electra_snli_poe already completed.
+2026-05-04 10:37:10,120 [INFO] nli: [skip] electra_snli_dfl_g3_e1 already completed.
+2026-05-04 10:37:10,120 [INFO] nli: [skip] electra_snli_dfl_g2_e2 already completed.
+2026-05-04 10:37:10,120 [INFO] nli: [skip] electra_snli_anli_aug already completed.
+2026-05-04 10:37:10,134 [INFO] nli: === START electra_snli_contrastive_aug ===
+2026-05-04 10:37:10,134 [INFO] nli: method=Contrastive Augmentation (150k, 5e) | hp=epochs=5;bs=256;lr=2e-05;aug_n=150000 | gpu=NVIDIA GH200 120GB | prec=bf16 | world_size=1
+2026-05-04 10:39:07,898 [INFO] nli: [contrastive] generated 150000/150000; by strategy: {'negation': 77373, 'antonym': 57164, 'quantifier': 1275, 'number': 14188}
+2026-05-04 10:39:07,967 [ERROR] nli: [FAIL] electra_snli_contrastive_aug
+Traceback (most recent call last):
+  File "/scratch/10778/prabhjotschugh/emnlp/nli_common.py", line 1109, in run_experiment
+    train_ds = build_train_dataset(spec, base_train, seed=spec.seed)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/scratch/10778/prabhjotschugh/emnlp/nli_common.py", line 1022, in build_train_dataset
+    merged = concatenate_datasets([base_train, contrastive]).shuffle(seed=seed)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/scratch/10778/prabhjotschugh/conda_envs/unsloth_env/lib/python3.11/site-packages/datasets/combine.py", line 230, in concatenate_datasets
+    return _concatenate_map_style_datasets(dsets, info=info, split=split, axis=axis)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/scratch/10778/prabhjotschugh/conda_envs/unsloth_env/lib/python3.11/site-packages/datasets/arrow_dataset.py", line 6994, in _concatenate_map_style_datasets
+    _check_if_features_can_be_aligned([dset.features for dset in dsets])
+  File "/scratch/10778/prabhjotschugh/conda_envs/unsloth_env/lib/python3.11/site-packages/datasets/features/features.py", line 2428, in _check_if_features_can_be_aligned
+    raise ValueError(
+ValueError: The features can't be aligned because the key label of features {'premise': Value('string'), 'hypothesis': Value('string'), 'label': Value('int64')} has unexpected type - Value('int64') (expected either ClassLabel(names=['entailment', 'neutral', 'contradiction']) or Value("null").
+2026-05-04 10:39:08,095 [INFO] nli: === START electra_snli_aggressive_aug ===
+2026-05-04 10:39:08,095 [INFO] nli: method=Aggressive Augmentation (30%) | hp=epochs=3;bs=256;lr=2e-05;aug_n=164810 | gpu=NVIDIA GH200 120GB | prec=bf16 | world_size=1
+2026-05-04 10:41:10,070 [INFO] nli: [contrastive] generated 160233/164810; by strategy: {'negation': 82664, 'antonym': 61078, 'quantifier': 1353, 'number': 15138}
+2026-05-04 10:41:10,113 [ERROR] nli: [FAIL] electra_snli_aggressive_aug
+Traceback (most recent call last):
+  File "/scratch/10778/prabhjotschugh/emnlp/nli_common.py", line 1109, in run_experiment
+    train_ds = build_train_dataset(spec, base_train, seed=spec.seed)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/scratch/10778/prabhjotschugh/emnlp/nli_common.py", line 1022, in build_train_dataset
+    merged = concatenate_datasets([base_train, contrastive]).shuffle(seed=seed)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/scratch/10778/prabhjotschugh/conda_envs/unsloth_env/lib/python3.11/site-packages/datasets/combine.py", line 230, in concatenate_datasets
+    return _concatenate_map_style_datasets(dsets, info=info, split=split, axis=axis)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/scratch/10778/prabhjotschugh/conda_envs/unsloth_env/lib/python3.11/site-packages/datasets/arrow_dataset.py", line 6994, in _concatenate_map_style_datasets
+    _check_if_features_can_be_aligned([dset.features for dset in dsets])
+  File "/scratch/10778/prabhjotschugh/conda_envs/unsloth_env/lib/python3.11/site-packages/datasets/features/features.py", line 2428, in _check_if_features_can_be_aligned
+    raise ValueError(
+ValueError: The features can't be aligned because the key label of features {'premise': Value('string'), 'hypothesis': Value('string'), 'label': Value('int64')} has unexpected type - Value('int64') (expected either ClassLabel(names=['entailment', 'neutral', 'contradiction']) or Value("null").
+2026-05-04 10:41:10,309 [INFO] nli: [skip] electra_mnli_hyp_only already completed.
+2026-05-04 10:41:10,310 [INFO] nli: [skip] electra_mnli_baseline already completed.
+2026-05-04 10:41:10,310 [INFO] nli: [skip] electra_mnli_label_smooth already completed.
+2026-05-04 10:41:10,310 [INFO] nli: [skip] electra_mnli_ensemble already completed.
+2026-05-04 10:41:10,310 [INFO] nli: [skip] electra_mnli_poe already completed.
+2026-05-04 10:41:10,310 [INFO] nli: [skip] electra_mnli_dfl_g3_e1 already completed.
+2026-05-04 10:41:10,310 [INFO] nli: [skip] electra_mnli_dfl_g2_e2 already completed.
+2026-05-04 10:41:10,310 [INFO] nli: [skip] electra_mnli_anli_aug already completed.
+2026-05-04 10:41:10,328 [INFO] nli: === START electra_mnli_contrastive_aug ===
+2026-05-04 10:41:10,328 [INFO] nli: method=Contrastive Augmentation (150k, 5e) | hp=epochs=5;bs=256;lr=2e-05;aug_n=150000 | gpu=NVIDIA GH200 120GB | prec=bf16 | world_size=1
+2026-05-04 10:42:25,781 [INFO] nli: [contrastive] generated 94417/150000; by strategy: {'negation': 72894, 'antonym': 14119, 'quantifier': 1515, 'number': 5889}
+2026-05-04 10:42:25,818 [ERROR] nli: [FAIL] electra_mnli_contrastive_aug
+Traceback (most recent call last):
+  File "/scratch/10778/prabhjotschugh/emnlp/nli_common.py", line 1109, in run_experiment
+    train_ds = build_train_dataset(spec, base_train, seed=spec.seed)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/scratch/10778/prabhjotschugh/emnlp/nli_common.py", line 1022, in build_train_dataset
+    merged = concatenate_datasets([base_train, contrastive]).shuffle(seed=seed)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/scratch/10778/prabhjotschugh/conda_envs/unsloth_env/lib/python3.11/site-packages/datasets/combine.py", line 230, in concatenate_datasets
+    return _concatenate_map_style_datasets(dsets, info=info, split=split, axis=axis)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/scratch/10778/prabhjotschugh/conda_envs/unsloth_env/lib/python3.11/site-packages/datasets/arrow_dataset.py", line 6994, in _concatenate_map_style_datasets
+    _check_if_features_can_be_aligned([dset.features for dset in dsets])
+  File "/scratch/10778/prabhjotschugh/conda_envs/unsloth_env/lib/python3.11/site-packages/datasets/features/features.py", line 2428, in _check_if_features_can_be_aligned
+    raise ValueError(
+ValueError: The features can't be aligned because the key label of features {'premise': Value('string'), 'hypothesis': Value('string'), 'label': Value('int64')} has unexpected type - Value('int64') (expected either ClassLabel(names=['entailment', 'neutral', 'contradiction']) or Value("null").
+2026-05-04 10:42:25,953 [INFO] nli: === START electra_mnli_aggressive_aug ===
+2026-05-04 10:42:25,953 [INFO] nli: method=Aggressive Augmentation (30%) | hp=epochs=3;bs=256;lr=2e-05;aug_n=117811 | gpu=NVIDIA GH200 120GB | prec=bf16 | world_size=1
+2026-05-04 10:43:42,009 [INFO] nli: [contrastive] generated 94417/117811; by strategy: {'negation': 72894, 'antonym': 14119, 'quantifier': 1515, 'number': 5889}
+2026-05-04 10:43:42,048 [ERROR] nli: [FAIL] electra_mnli_aggressive_aug
+Traceback (most recent call last):
+  File "/scratch/10778/prabhjotschugh/emnlp/nli_common.py", line 1109, in run_experiment
+    train_ds = build_train_dataset(spec, base_train, seed=spec.seed)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/scratch/10778/prabhjotschugh/emnlp/nli_common.py", line 1022, in build_train_dataset
+    merged = concatenate_datasets([base_train, contrastive]).shuffle(seed=seed)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/scratch/10778/prabhjotschugh/conda_envs/unsloth_env/lib/python3.11/site-packages/datasets/combine.py", line 230, in concatenate_datasets
+    return _concatenate_map_style_datasets(dsets, info=info, split=split, axis=axis)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/scratch/10778/prabhjotschugh/conda_envs/unsloth_env/lib/python3.11/site-packages/datasets/arrow_dataset.py", line 6994, in _concatenate_map_style_datasets
+    _check_if_features_can_be_aligned([dset.features for dset in dsets])
+  File "/scratch/10778/prabhjotschugh/conda_envs/unsloth_env/lib/python3.11/site-packages/datasets/features/features.py", line 2428, in _check_if_features_can_be_aligned
+    raise ValueError(
+ValueError: The features can't be aligned because the key label of features {'premise': Value('string'), 'hypothesis': Value('string'), 'label': Value('int64')} has unexpected type - Value('int64') (expected either ClassLabel(names=['entailment', 'neutral', 'contradiction']) or Value("null").
+2026-05-04 10:50:47,347 [INFO] nli: [skip] electra_snli_hyp_only already completed.
+2026-05-04 10:50:47,347 [INFO] nli: [skip] electra_snli_baseline already completed.
+2026-05-04 10:50:47,347 [INFO] nli: [skip] electra_snli_label_smooth already completed.
+2026-05-04 10:50:47,347 [INFO] nli: [skip] electra_snli_ensemble already completed.
+2026-05-04 10:50:47,347 [INFO] nli: [skip] electra_snli_poe already completed.
+2026-05-04 10:50:47,347 [INFO] nli: [skip] electra_snli_dfl_g3_e1 already completed.
+2026-05-04 10:50:47,347 [INFO] nli: [skip] electra_snli_dfl_g2_e2 already completed.
+2026-05-04 10:50:47,347 [INFO] nli: [skip] electra_snli_anli_aug already completed.
+2026-05-04 10:50:47,357 [INFO] nli: === START electra_snli_contrastive_aug ===
+2026-05-04 10:50:47,357 [INFO] nli: method=Contrastive Augmentation (150k, 5e) | hp=epochs=5;bs=256;lr=2e-05;aug_n=150000 | gpu=NVIDIA GH200 120GB | prec=bf16 | world_size=1
+2026-05-04 10:53:40,744 [INFO] nli: [contrastive] generated 150000/150000; by strategy: {'negation': 77373, 'antonym': 57164, 'quantifier': 1275, 'number': 14188}
+2026-05-04 10:53:40,924 [INFO] nli: [contrastive_aug] base=549367 + aug=150000 => 699367 (21.4% aug)
+2026-05-04 11:02:43,967 [INFO] nli: [train] done in 495.6s (1411 ex/s)
+2026-05-04 11:02:45,063 [INFO] nli: [hans] loaded 30000 examples
+2026-05-04 11:02:52,915 [INFO] nli: === DONE electra_snli_contrastive_aug ===
+  In-domain (snli_test): 87.96% [87.30,88.59] 95%CI
+  HANS overall:          49.95% [49.38,50.51] 95%CI
+  HANS lex/sub/con:      50.41% / 49.99% / 49.44%
+  Entail bias on HANS:   99.4%
+  Train: 496s | Eval: 8s
+2026-05-04 11:02:53,049 [INFO] nli: === START electra_snli_aggressive_aug ===
+2026-05-04 11:02:53,049 [INFO] nli: method=Aggressive Augmentation (30%) | hp=epochs=3;bs=256;lr=2e-05;aug_n=164810 | gpu=NVIDIA GH200 120GB | prec=bf16 | world_size=1
+2026-05-04 11:05:58,620 [INFO] nli: [contrastive] generated 160233/164810; by strategy: {'negation': 82664, 'antonym': 61078, 'quantifier': 1353, 'number': 15138}
+2026-05-04 11:05:58,791 [INFO] nli: [aggressive_aug] base=549367 + aug=160233 => 709600 (22.6% aug)
+2026-05-04 11:12:56,218 [INFO] nli: [train] done in 370.4s (1916 ex/s)
+2026-05-04 11:12:57,474 [INFO] nli: [hans] loaded 30000 examples
+2026-05-04 11:13:03,436 [INFO] nli: === DONE electra_snli_aggressive_aug ===
+  In-domain (snli_test): 87.05% [86.37,87.70] 95%CI
+  HANS overall:          49.90% [49.34,50.47] 95%CI
+  HANS lex/sub/con:      49.73% / 49.97% / 50.01%
+  Entail bias on HANS:   99.7%
+  Train: 370s | Eval: 6s
+2026-05-04 11:13:03,580 [INFO] nli: === START electra_snli_conf_penalty ===
+2026-05-04 11:13:03,580 [INFO] nli: method=Confidence Penalty (beta=0.1) | hp=epochs=3;bs=256;lr=2e-05;beta=0.1 | gpu=NVIDIA GH200 120GB | prec=bf16 | world_size=1
+2026-05-04 11:18:25,812 [INFO] nli: [train] done in 288.7s (1903 ex/s)
+2026-05-04 11:18:27,055 [INFO] nli: [hans] loaded 30000 examples
+2026-05-04 11:18:32,937 [INFO] nli: === DONE electra_snli_conf_penalty ===
+  In-domain (snli_test): 87.40% [86.73,88.04] 95%CI
+  HANS overall:          49.84% [49.28,50.41] 95%CI
+  HANS lex/sub/con:      49.64% / 50.00% / 49.89%
+  Entail bias on HANS:   99.6%
+  Train: 289s | Eval: 6s
+2026-05-04 11:18:33,162 [INFO] nli: [skip] electra_mnli_hyp_only already completed.
+2026-05-04 11:18:33,163 [INFO] nli: [skip] electra_mnli_baseline already completed.
+2026-05-04 11:18:33,163 [INFO] nli: [skip] electra_mnli_label_smooth already completed.
+2026-05-04 11:18:33,163 [INFO] nli: [skip] electra_mnli_ensemble already completed.
+2026-05-04 11:18:33,164 [INFO] nli: [skip] electra_mnli_poe already completed.
+2026-05-04 11:18:33,164 [INFO] nli: [skip] electra_mnli_dfl_g3_e1 already completed.
+2026-05-04 11:18:33,164 [INFO] nli: [skip] electra_mnli_dfl_g2_e2 already completed.
+2026-05-04 11:18:33,164 [INFO] nli: [skip] electra_mnli_anli_aug already completed.
+2026-05-04 11:18:33,179 [INFO] nli: === START electra_mnli_contrastive_aug ===
+2026-05-04 11:18:33,179 [INFO] nli: method=Contrastive Augmentation (150k, 5e) | hp=epochs=5;bs=256;lr=2e-05;aug_n=150000 | gpu=NVIDIA GH200 120GB | prec=bf16 | world_size=1
+2026-05-04 11:20:26,157 [INFO] nli: [contrastive] generated 94417/150000; by strategy: {'negation': 72894, 'antonym': 14119, 'quantifier': 1515, 'number': 5889}
+2026-05-04 11:20:26,294 [INFO] nli: [contrastive_aug] base=392702 + aug=94417 => 487119 (19.4% aug)
+2026-05-04 11:28:00,398 [INFO] nli: [train] done in 407.9s (1194 ex/s)
+2026-05-04 11:28:01,568 [INFO] nli: [hans] loaded 30000 examples
+2026-05-04 11:28:09,511 [INFO] nli: === DONE electra_mnli_contrastive_aug ===
+  In-domain (mnli_val_matched): 80.06% [79.26,80.84] 95%CI
+  HANS overall:          52.31% [51.74,52.87] 95%CI
+  HANS lex/sub/con:      50.21% / 50.95% / 55.76%
+  Entail bias on HANS:   95.5%
+  Train: 408s | Eval: 8s
+2026-05-04 11:28:09,659 [INFO] nli: === START electra_mnli_aggressive_aug ===
+2026-05-04 11:28:09,659 [INFO] nli: method=Aggressive Augmentation (30%) | hp=epochs=3;bs=256;lr=2e-05;aug_n=117811 | gpu=NVIDIA GH200 120GB | prec=bf16 | world_size=1
+2026-05-04 11:30:00,970 [INFO] nli: [contrastive] generated 94417/117811; by strategy: {'negation': 72894, 'antonym': 14119, 'quantifier': 1515, 'number': 5889}
+2026-05-04 11:30:01,014 [INFO] nli: [aggressive_aug] base=392702 + aug=94417 => 487119 (19.4% aug)
+2026-05-04 11:35:10,054 [INFO] nli: [train] done in 308.4s (1580 ex/s)
+2026-05-04 11:35:11,336 [INFO] nli: [hans] loaded 30000 examples
+2026-05-04 11:35:17,765 [INFO] nli: === DONE electra_mnli_aggressive_aug ===
+  In-domain (mnli_val_matched): 79.02% [78.21,79.82] 95%CI
+  HANS overall:          50.91% [50.34,51.47] 95%CI
+  HANS lex/sub/con:      50.10% / 50.08% / 52.54%
+  Entail bias on HANS:   96.9%
+  Train: 308s | Eval: 6s
+2026-05-04 11:35:17,914 [INFO] nli: === START electra_mnli_conf_penalty ===
+2026-05-04 11:35:17,915 [INFO] nli: method=Confidence Penalty (beta=0.1) | hp=epochs=3;bs=256;lr=2e-05;beta=0.1 | gpu=NVIDIA GH200 120GB | prec=bf16 | world_size=1
+2026-05-04 11:40:01,553 [INFO] nli: [train] done in 249.6s (1573 ex/s)
+2026-05-04 11:40:02,685 [INFO] nli: [hans] loaded 30000 examples
+2026-05-04 11:40:09,085 [INFO] nli: === DONE electra_mnli_conf_penalty ===
+  In-domain (mnli_val_matched): 79.42% [78.61,80.21] 95%CI
+  HANS overall:          51.90% [51.33,52.47] 95%CI
+  HANS lex/sub/con:      50.36% / 50.81% / 54.53%
+  Entail bias on HANS:   94.9%
+  Train: 250s | Eval: 6s
+2026-05-04 21:38:49,766 [INFO] nli: [skip] electra_snli_hyp_only already completed.
+2026-05-04 21:38:49,766 [INFO] nli: [skip] electra_snli_baseline already completed.
+2026-05-04 21:38:49,766 [INFO] nli: [skip] electra_snli_label_smooth already completed.
+2026-05-04 21:38:49,766 [INFO] nli: [skip] electra_snli_ensemble already completed.
+2026-05-04 21:38:49,766 [INFO] nli: [skip] electra_snli_poe already completed.
+2026-05-04 21:38:49,766 [INFO] nli: [skip] electra_snli_dfl_g3_e1 already completed.
+2026-05-04 21:38:49,766 [INFO] nli: [skip] electra_snli_dfl_g2_e2 already completed.
+2026-05-04 21:38:49,766 [INFO] nli: [skip] electra_snli_anli_aug already completed.
+2026-05-04 21:38:49,766 [INFO] nli: [skip] electra_snli_contrastive_aug already completed.
+2026-05-04 21:38:49,767 [INFO] nli: [skip] electra_snli_aggressive_aug already completed.
+2026-05-04 21:38:49,767 [INFO] nli: [skip] electra_snli_conf_penalty already completed.
+2026-05-04 21:38:49,860 [INFO] nli: [skip] electra_mnli_hyp_only already completed.
+2026-05-04 21:38:49,860 [INFO] nli: [skip] electra_mnli_baseline already completed.
+2026-05-04 21:38:49,860 [INFO] nli: [skip] electra_mnli_label_smooth already completed.
+2026-05-04 21:38:49,860 [INFO] nli: [skip] electra_mnli_ensemble already completed.
+2026-05-04 21:38:49,860 [INFO] nli: [skip] electra_mnli_poe already completed.
+2026-05-04 21:38:49,860 [INFO] nli: [skip] electra_mnli_dfl_g3_e1 already completed.
+2026-05-04 21:38:49,860 [INFO] nli: [skip] electra_mnli_dfl_g2_e2 already completed.
+2026-05-04 21:38:49,860 [INFO] nli: [skip] electra_mnli_anli_aug already completed.
+2026-05-04 21:38:49,860 [INFO] nli: [skip] electra_mnli_contrastive_aug already completed.
+2026-05-04 21:38:49,860 [INFO] nli: [skip] electra_mnli_aggressive_aug already completed.
+2026-05-04 21:38:49,860 [INFO] nli: [skip] electra_mnli_conf_penalty already completed.

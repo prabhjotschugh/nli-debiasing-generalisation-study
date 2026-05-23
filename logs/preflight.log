@@ -1,0 +1,3 @@
+2026-05-04 05:35:43,883 [INFO] nli: Downloaded HANS to /scratch/10778/prabhjotschugh/huggingface_cache/hans_local/heuristics_evaluation_set.txt (15.46 MB)
+2026-05-04 05:35:43,970 [INFO] nli: [hans] loaded 30000 examples from /scratch/10778/prabhjotschugh/huggingface_cache/hans_local/heuristics_evaluation_set.txt
+2026-05-04 05:36:39,491 [INFO] nli: [hans] loaded 30000 examples from /scratch/10778/prabhjotschugh/huggingface_cache/hans_local/heuristics_evaluation_set.txt
