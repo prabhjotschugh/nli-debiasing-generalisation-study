@@ -1,7 +1,9 @@
-# NLI Debiasing Generalization Study
+# NLI Debiasing Generalization Study 
+**"The Architecture Was Doing the Work: Why NLI Debiasing Results Do Not Generalise"**  
 
-> **"The Architecture Was Doing the Work: Why NLI Debiasing Results Do Not Generalise"**  
-> Submitted to the EMNLP 2026 Workshop on Insights from Negative Results in NLP
+Author: Prabhjot Singh
+
+Accepted to the EMNLP 2026 Workshop on Insights from Negative Results in NLP ✨
 
 ---
 
